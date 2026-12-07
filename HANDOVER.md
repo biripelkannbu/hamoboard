@@ -74,7 +74,7 @@
 - **Supabaseのプロジェクト作成画面**: 「Automatically expose new tables」は**ONのまま**にする。OFFにすると、`schema.sql` にGRANTがないため、アプリが「permission denied」になる
 - **RLSは絶対にOFFにしない**(SQL Editorの警告で「Run without RLS」を選ばない)。内部テーブル(`app_config`, `period_counters`)は、RLS有効・ポリシーなしで、誰も直接読み書きできない設計
 - **Confirm email はOFF**(Authentication の設定)。ONだと登録後に確認メールが必要になり、アプリの流れが止まる
-- **GitHub Actionsの定期実行**は、公開リポジトリで60日間動きがないと、自動で無効化されることがある。止まるとSupabaseが7日放置で一時停止する。Actionsタブでたまに確認し、止まっていたら再有効化する
+- **GitHub Actionsの定期実行**は、60日間コミットがないと自動で無効化される。止まるとSupabaseが7日放置で一時停止する。対策として、keep-aliveは実行のたびに自分自身を有効化し直すようにしてある(`keep-alive.yml` の最後のステップ)。それでも「will be disabled soon」のメールが来たら、メールのボタンで有効化し、Actionsタブで失敗していないか確認する
 - **Windowsの長いパス**: 作業用ファイルを、非常に深いフォルダに置くとパス長の上限(260文字)で失敗することがある。短いパスで作業する
 - 秘密のキー(`sb_secret_…` / `service_role`)とDatabase passwordは、絶対にリポジトリ・チャットに載せない。アプリに使うのは `sb_publishable_…`(公開用)だけ
 
